@@ -1,0 +1,17 @@
+.island{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ffead9,#fff5d6 52%,#daf6ec);padding:12px;border-radius:16px;margin:10px 0}
+.doll{width:34%;max-width:132px;flex:none}
+.island small,.gift small{margin:5px 0;line-height:1.45}
+.island button,.gift button{background:#fff;border-color:#be7964;color:#86364a;font-weight:700;padding:9px 14px}
+.gift{display:block;background:#fff1da;padding:10px 14px;border-radius:12px;color:#783a25;margin:8px 0}
+#closet{width:min(94vw,480px);max-width:96vw;max-height:94dvh;overflow:auto;border:none;border-radius:20px;color:inherit;padding:14px;font-size:15px}
+#closet::backdrop{background:#082d3bb0}
+#closet .doll{width:42%;max-width:162px}
+#closet .summary{font-size:17px}
+#closet button{font-size:14px;padding:9px 5px;margin:0}
+.tabs,.rack{display:grid;gap:6px;margin:10px 0;grid-template-columns:repeat(2,1fr)}
+.tabs:has(#tab0){grid-template-columns:1fr 1fr 1.5fr .7fr}
+#closet [aria-pressed=true]{background:#106e69;color:white;border-color:#106e69}
+#closet .rack button[aria-pressed=false]{background-color:#f1f9f8}
+#closet .rack button{min-height:61px}
+#closet .rack small{margin-top:3px}
+@media(max-width:380px){#closet .tabs:has(#tab0){grid-template-columns:1fr 1fr}}
