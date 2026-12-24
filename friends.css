@@ -1,0 +1,41 @@
+.palPic{display:block;aspect-ratio:1;background:url(friends.webp) no-repeat;background-size:300% 300%;pointer-events:none}
+.bay .companion{left:57%;top:78%;width:14%;padding:0;border:0;background:none;box-shadow:none;margin:0;filter:drop-shadow(1px 3px 2px #46351c55)}
+.bay .companion:before{inset:-2px}
+.palStrip{display:flex;gap:5px;padding:0 8px 9px}
+.palStrip button{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;padding:5px 0;background:#fffaf0;border:1px solid #eed9ad;border-radius:16px;font-size:13px;font-weight:bold;color:#4b3827;margin:0}
+.palStrip .palPic{width:48%;max-width:52px}
+.palStrip small,.palScene em{color:#ac3554;font-style:normal}
+#friends{width:min(94vw,448px);max-width:96vw;max-height:95dvh;overscroll-behavior:contain;border:none;border-radius:22px;padding:0 14px 14px;background:#fffaee;color:#254c45;font-size:15px}
+#friends::backdrop{background:#063e47ba}
+#friends button{background:white;border:1px solid #e0cba3;border-radius:16px;padding:10px 6px;color:#30554c;font-size:14px;font-weight:650;margin:0}
+.palTop,.palAlbum{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.palTop{position:sticky;top:0;background:#fffaee;font-size:18px;padding:10px 0;z-index:1}
+#friends .palTop button,#friends .practice{background:#136d61;color:white;border:0;padding:11px 16px}
+.palScene{display:flex;align-items:center;gap:6px;padding:10px;background:linear-gradient(#96dff1 49%,#55cecd 50% 73%,#ffdc95 74%);border-radius:18px}
+.palScene>.palPic{width:42%;flex:none;filter:drop-shadow(0 4px 2px #66462544)}
+.palScene div{flex:1;background:#fffdf7;border-radius:18px 18px 18px 4px;padding:11px}
+.palScene small{color:#735538;margin-bottom:2px}
+.palScene p{margin:5px 0 0;line-height:1.5;font-size:14px}
+#visit [role=status]:not(:empty){color:#9b2e45;padding-top:9px;font-weight:600;text-align:center}
+.palActions,.palQuiz{display:grid;gap:8px;margin-top:10px}
+.palActions small,.palQuiz small{line-height:1.55;color:#5c5744}
+.palActions small:first-of-type{text-align:center}
+.palAlbum{border-top:1px dashed #dbbb82;padding-top:10px}
+.palAlbum span{font-size:12px}
+.palPair,.palStickers{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.palStickers{grid-template-columns:repeat(3,1fr)}
+#friends .palStickers button{font-size:12px;padding:5px 0 8px}
+#friends .palStickers button[aria-pressed=true]{background:#daf5ec;border:2px solid #12705d}
+.palStickers .palPic{margin:auto;width:80%;max-width:80px}
+#friends button:disabled{opacity:1;background:#f0ede5;color:#6d604e;cursor:default}
+.palStickers button:disabled .palPic{filter:grayscale(.9);opacity:.55}
+.palQuiz{text-align:center;overflow-wrap:anywhere}
+.palQuiz strong{font-size:22px}
+.palQuiz div{background:#d5f4df;padding:10px;border-radius:14px}
+@media(max-width:360px){
+  #friends{padding-inline:9px}
+  #friends button,.palScene p{font-size:13px}
+  .palScene{padding:7px}
+  .palScene div{padding:7px}
+  .palAlbum span{font-size:11px}
+}
