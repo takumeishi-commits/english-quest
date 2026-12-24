@@ -65,15 +65,18 @@ function prop(id){
 }
 function islandView(){
   const {placed,balance,owned}=garden();
+  const pals=Friends.view();
   return `<div class="bayTitle"><strong>わたしのアロハ島</strong><b>🪙 ${balance.toLocaleString('ja-JP')}</b></div>
     <div class="bay">
       <button onclick="openRoom()">マイホーム</button>
       <button onclick="openShop()">ショップ</button>
       ${avatar(wearing(totalAttempts()))}
+      ${pals.buddy}
       ${placed.map((id,i)=>id===null?'':`<div class="spot s${i}">${prop(id)}</div>`).join('')}
     </div>
     <div class="bayInfo"><span>島のコレクション　${owned.filter(Boolean).length} / 12</span>
-    <button onclick="openShop()">島をかざる ›</button></div>`;
+    <button onclick="openShop()">島をかざる ›</button></div>
+    ${pals.list}`;
 }
 function openShop(){
   showShop();
