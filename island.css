@@ -1,0 +1,26 @@
+#aloha{margin-bottom:12px;background:#eff9ed;border-radius:19px;overflow:hidden}
+.bayTitle,.bayInfo{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 10px;color:#254e40}
+.bayTitle b{background:#ffe498;border:2px solid #fff2c9;color:#6f4219;font-size:14px;border-radius:24px;padding:4px 10px}
+.bayInfo{font-size:13px;padding-block:2px}
+.bayInfo button,#market .bayTitle button{background:white;padding:7px;color:#126454;border:1px solid #acd6b4}
+.bay{position:relative;aspect-ratio:3/2;background:#57dddf url(aloha.webp) center/cover}
+.bay button{white-space:nowrap;position:absolute;left:23%;top:39%;transform:translate(-50%,-50%);color:#503813;background:#fff9df;font-size:clamp(12px,3.5vw,16px);border:2px solid white;border-radius:25px;padding:6px 10px;font-weight:bold;box-shadow:0 3px 0 #71411b66}
+.bay button+button{left:78%}
+.bay button:before{content:'';position:absolute;inset:-160% -5% 0}
+.bay .doll{position:absolute;width:17%;left:41.5%;bottom:22%;filter:drop-shadow(0 3px 2px #44351845)}
+.prop{display:block;aspect-ratio:1;background:url(goods.webp) no-repeat;background-size:400% 300%}
+.spot{position:absolute;width:16%;filter:drop-shadow(1px 4px 2px #52381145)}
+.s0{left:23%;bottom:15%;width:12%}.s1{left:29%;bottom:32%}.s2{right:24%;bottom:15%;width:13%}.s3{right:28%;bottom:31%}
+#market{border:none;border-radius:20px;color:#224c47;background:#fffbec;width:min(96vw,540px);max-width:96vw;max-height:94dvh;padding:12px;font-size:14px}
+#market::backdrop{background:#063e47aa}
+#market .bayTitle{padding:0;position:sticky;top:-12px;background:#fffbec;z-index:1}
+#market [role=status]{color:#a34423;margin:8px 0;font-weight:bold}
+.shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.shelves button{border:1px solid #ebd9b3;background:white;padding:3px;margin:0;font-size:clamp(10px,2.6vw,14px);color:#47372a;display:flex;flex-direction:column;align-items:center}
+.shelves button:disabled{opacity:1;background:#f2eee1}
+.shelves button:disabled .prop{opacity:.68}
+.shelves .prop{width:90%;margin:auto}
+.shelves b{margin:4px auto 0;color:white;background:#117462;border-radius:16px;padding:3px;width:100%}
+.shelves :disabled b{color:#694014;background:#ffe8b5}
+#market details{margin:12px 0;line-height:1.8}
+#market summary{cursor:pointer}

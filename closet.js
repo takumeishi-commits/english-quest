@@ -79,7 +79,7 @@ function rewardNotice(){
     const item=prizes.find(([id])=>id===total);
     return `<small class="gift">${item?'🎁 保存で「'+item[2]+'」をゲット！':progressLabel(total)}</small>`;
   }
-  return `<aside class="gift" role="status"><b>${saved?'保存済み':'端末保存で獲得'}　＋${count}問</b>
+  return `<aside class="gift" role="status">${sessionCoins()}<b>${saved?'保存済み':'端末保存で獲得'}　＋${count}問</b>
     ${prizes.map(([, ,name])=>`<div>🎁 ${name}</div>`).join('')}
     <small>${progressLabel(total)}</small>
     ${saved?'<button onclick="openCloset()">着せ替える</button>':''}</aside>`;
@@ -116,5 +116,8 @@ function saveLook(){
   catch { document.getElementById('tryNote').textContent='コーデを保存できませんでした。'; return; }
   outfit=preview.slice();
   document.getElementById('closet').close();
-  if(phase==='home') document.getElementById('wardrobe').innerHTML=closetCard();
+  if(phase==='home'){
+    document.getElementById('wardrobe').innerHTML=closetCard();
+    document.getElementById('aloha').innerHTML=islandView();
+  }
 }
