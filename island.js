@@ -58,7 +58,7 @@ function garden(){
     return Number.isInteger(id)&&owned[id]&&id%4===slot?id:null;
   });
   const spent=goods.reduce((sum,[,price],id)=>sum+(owned[id]?price:0),0);
-  return {owned,placed,best,balance:Math.max(0,coins-spent)};
+  return {owned,placed,best,balance:Math.max(0,coins-spent-roomCost())};
 }
 function prop(id){
   return `<span class="prop" role="img" aria-label="${goods[id][0]}" style="background-position:${id%4*100/3}% ${Math.floor(id/4)*50}%"></span>`;
@@ -67,7 +67,7 @@ function islandView(){
   const {placed,balance,owned}=garden();
   return `<div class="bayTitle"><strong>わたしのアロハ島</strong><b>🪙 ${balance.toLocaleString('ja-JP')}</b></div>
     <div class="bay">
-      <button onclick="openCloset()">着せ替え</button>
+      <button onclick="openRoom()">マイホーム</button>
       <button onclick="openShop()">ショップ</button>
       ${avatar(wearing(totalAttempts()))}
       ${placed.map((id,i)=>id===null?'':`<div class="spot s${i}">${prop(id)}</div>`).join('')}
