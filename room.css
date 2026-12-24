@@ -1,0 +1,49 @@
+#cottage{
+  width:min(550px,96vw);max-width:96vw;max-height:96dvh;padding:0 12px 12px;
+  border:0;border-radius:22px;background:#fff9e9;color:#234d41;
+  font-size:14px;overscroll-behavior:contain;scrollbar-width:thin
+}
+#cottage::backdrop{background:#093b39bf}
+#cottage button{margin:0;color:inherit;font-size:inherit;font-weight:600}
+.roomHead,.roomTools{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.roomHead{padding:10px 0}
+.roomHead:first-child{position:sticky;top:0;z-index:2;background:#fff9e9}
+.roomHead strong{font-size:16px}
+#purse{border-radius:30px;background:#ffdf88;color:#733509;padding:6px 10px;white-space:nowrap}
+#cottage #leaveRoom{background:#126c60;border:0;color:white;border-radius:24px;padding:9px 12px}
+#floor{
+  position:relative;isolation:isolate;width:min(100%,54dvh);margin:auto;
+  aspect-ratio:1;background:#fcd49b url(cottage.webp) center/cover;
+  overflow:hidden;border-radius:16px;user-select:none;-webkit-user-select:none
+}
+#floor .roomPiece{
+  display:block;position:absolute;transform:translate(-50%,-100%);
+  border:0;background:none;padding:0;cursor:grab;touch-action:none;
+  filter:drop-shadow(0 4px 2px #67340955)
+}
+#floor .roomPiece[aria-pressed=true]{
+  filter:drop-shadow(0 0 2px white) drop-shadow(0 0 4px #00877a);
+  outline:2px dashed #127062;border-radius:15%;outline-offset:-1px
+}
+#floor .roomPiece:active{cursor:grabbing}
+#floor .roomPiece.flip>*{transform:scaleX(-1)}
+#floor .doll,.furnishing{display:block;width:100%;pointer-events:none}
+.furnishing{background-image:url(furniture.webp);background-repeat:no-repeat}
+.roomTools{margin:10px 0 7px}
+.roomTools button{flex:1;padding:9px 0;background:white;border:1px solid #e3c9a3;border-radius:18px}
+#cottage #changeLook{background:#fbe0d2;color:#873f34}
+#roomHint{font-size:13px;min-height:2.7em;line-height:1.4;padding:4px 0 9px;color:#675237;border-bottom:1px dashed #cfb48c}
+#catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#catalog button{display:flex;flex-direction:column;align-items:center;justify-content:end;font-size:clamp(11px,3.2vw,14px);border-radius:14px;background:white;border:1px solid #efdab7;padding:6px 1px;gap:3px}
+#catalog button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #08705d;background:#ebfff5}
+#catalog .furnishing{width:65%;max-width:78px;margin:auto;max-height:none}
+#catalog b{font-size:12px;border-radius:14px;background:#e1f3e8;padding:3px 8px;color:#145747}
+#catalog button:disabled{opacity:1;color:#695739;background:#f7efda}
+#catalog button:disabled b{background:#fbe4af;color:#673708}
+#cottage small{margin-top:10px;line-height:1.6}
+@media(max-width:355px){
+  #cottage{font-size:12px;padding-inline:8px}
+  .roomHead strong{font-size:14px}
+}
+/* Picking an obscured piece from the collection brings it within reach. */
+#floor .roomPiece[aria-pressed=true]{z-index:1000!important}
